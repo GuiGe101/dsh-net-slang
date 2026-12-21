@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chinese internet slang",
+    "description": "Makes the agent understand Chinese internet slang: memes, pinyin abbreviations, homophones, and workplace jargon. The plugin adds a set of reading rules plus a short high-frequency glossary to the system prompt, and registers a slang_lookup tool over 1300 built-in entries. More than 1060 of them were collected from the live web and cover every year from 2019 to the present — over 380 for 2026 alone — each with a source, a usage note, and the year it took off. When a word is missing, the tool returns decomposition hints (homophone, initials, reversed reading) instead of a dead end. Applies to every session; disabling the plugin removes both contributions and changes no past session.",
+    "detail": "docs/DETAIL.md"
+  }
+}

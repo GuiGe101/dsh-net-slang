@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Scattered slang marks in one speech bubble become ordered lines in another">
+  <path d="M84 90H226A24 24 0 0 1 250 114V186A24 24 0 0 1 226 210H130L104 236V210H84A24 24 0 0 1 60 186V114A24 24 0 0 1 84 90Z" fill="none" stroke="#8B94A8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="84" y="118" width="26" height="26" rx="5" fill="none" stroke="#8B94A8" stroke-width="2.5" transform="rotate(-14 97 131)"/>
+  <circle cx="134" cy="131" r="13" fill="none" stroke="#8B94A8" stroke-width="2.5"/>
+  <path d="M162 122H214" fill="none" stroke="#8B94A8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M92 168H150" fill="none" stroke="#8B94A8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M168 158H198" fill="none" stroke="#8B94A8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M120 186H196" fill="none" stroke="#8B94A8" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M282 138L293 150L282 162" fill="none" stroke="#A6AEC0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M311 138L322 150L311 162" fill="none" stroke="#8A94CE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M340 138L351 150L340 162" fill="none" stroke="#5F6BE0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M414 90H556A24 24 0 0 1 580 114V186A24 24 0 0 1 556 210H536L510 236V210H414A24 24 0 0 1 390 186V114A24 24 0 0 1 414 90Z" fill="none" stroke="#5F6BE0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M416 120H554" fill="none" stroke="#5F6BE0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M416 150H554" fill="none" stroke="#5F6BE0" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M416 180H506" fill="none" stroke="#5F6BE0" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
