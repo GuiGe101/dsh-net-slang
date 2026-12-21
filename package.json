@@ -1,8 +1,7 @@
 {
   "name": "dsh-net-slang",
   "version": "1.0.0",
-  "description": "DeepSeek Harness 的网络用语插件：让 agent 听懂中文互联网的梗、缩写与谐音，并提供一个可查询的俚语词库工具。",
-  "private": true,
+  "description": "DeepSeek Harness 插件：让 agent 听懂中文互联网的梗、缩写、谐音与职场黑话。内置 1314 条词库，覆盖 2019-2026，每条带出处。",
   "type": "module",
   "main": "./index.mjs",
   "exports": {
@@ -18,6 +17,7 @@
     "icon.svg",
     "cordis.patch.yml",
     "README.md",
+    "LICENSE",
     "source/"
   ],
   "engines": {
@@ -27,12 +27,25 @@
   "keywords": [
     "dsh",
     "dsh-plugin",
+    "dsh-bundle",
     "deepseek-harness",
     "slang",
     "chinese",
     "internet-meme",
-    "prompt"
+    "梗",
+    "网络用语",
+    "谐音",
+    "缩写"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GuiGe101/dsh-net-slang.git"
+  },
+  "homepage": "https://github.com/GuiGe101/dsh-net-slang#readme",
+  "bugs": {
+    "url": "https://github.com/GuiGe101/dsh-net-slang/issues"
+  },
+  "author": "GuiGe101",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
