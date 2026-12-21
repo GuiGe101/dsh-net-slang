@@ -1,5 +1,10 @@
 # dsh-net-slang
 
+[![npm](https://img.shields.io/npm/v/dsh-net-slang)](https://www.npmjs.com/package/dsh-net-slang)
+[![downloads](https://img.shields.io/npm/dw/dsh-net-slang)](https://www.npmjs.com/package/dsh-net-slang)
+[![license](https://img.shields.io/npm/l/dsh-net-slang)](LICENSE)
+[![stars](https://img.shields.io/github/stars/GuiGe101/dsh-net-slang)](https://github.com/GuiGe101/dsh-net-slang/stargazers)
+
 DSH 的一个插件，让 agent 认识中文网络用语。
 
 起因是我跟它说「这波操作有点扎啤乐子」，它回我一句：请问扎啤乐子是什么意思。
