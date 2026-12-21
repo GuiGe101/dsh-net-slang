@@ -1,4 +1,4 @@
-﻿/**
+/**
  * dsh-net-slang —— 让 agent 听懂中文网络用语。
  *
  * 两半：
@@ -9,7 +9,7 @@
  * 所以删掉 patch 里任意一个字段也不会让插件启动失败。
  */
 
-import { buildDictionary, normalize, pickInline } from './lib/dictionary.mjs'
+import { buildDictionary, normalize, pickCallbacks, pickInline } from './lib/dictionary.mjs'
 import { buildSectionText } from './lib/prompt.mjs'
 import { makeLookupTool } from './lib/tools.mjs'
 
@@ -17,6 +17,7 @@ export const name = 'net-slang'
 export const inject = ['systemPrompt']
 
 const DEFAULT_INLINE = 60
+const DEFAULT_CALLBACKS = 40
 const DEFAULT_ORDER = 120
 const TOOL_NAME = 'slang_lookup'
 
@@ -76,6 +77,7 @@ function normalizeConfig(raw) {
   return {
     enabled: pickBoolean(config.enabled, true),
     inlineTerms: pickInteger(config.inlineTerms, DEFAULT_INLINE, 0, 200),
+    callbackTerms: pickInteger(config.callbackTerms, DEFAULT_CALLBACKS, 0, 200),
     lookupTool: pickBoolean(config.lookupTool, true),
     order: pickInteger(config.order, DEFAULT_ORDER, -1000, 100000),
     extraTerms: normalizeExtraTerms(config.extraTerms),
@@ -114,12 +116,14 @@ export async function apply(ctx, config = {}) {
   const extraInline = settings.extraTerms.slice(0, settings.inlineTerms)
   const remaining = Math.max(0, settings.inlineTerms - extraInline.length)
   const inline = [...extraInline, ...pickInline(dictionary, remaining)]
+  const callbacks = pickCallbacks(dictionary, settings.callbackTerms)
 
   const sectionText = buildSectionText({
     inline,
     hasTool: settings.lookupTool,
     total: stats.total,
     extra: settings.extraTerms.length,
+    callbacks,
   })
 
   ctx.effect(() => ctx.systemPrompt.section({

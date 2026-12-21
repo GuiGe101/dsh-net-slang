@@ -6,4 +6,5 @@
       config:
         enabled: true
         inlineTerms: 60
+        callbackTerms: 40
         lookupTool: true

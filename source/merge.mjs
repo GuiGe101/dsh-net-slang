@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 把 _slang-raw/*.json 合并成 lib/terms/harvest.mjs。
  *
  * 规则：
@@ -87,6 +87,8 @@ for (const file of rawFiles) {
       term,
       aliases: Array.isArray(row.aliases) ? row.aliases.map(String).map((s) => s.trim()).filter(Boolean) : [],
       meaning,
+      // 接梗用：他说上半句，这里是要接的下半句。
+      answer: String(row.answer ?? '').trim() || undefined,
       usage: String(row.usage ?? '').trim() || undefined,
       example: String(row.example ?? '').trim() || undefined,
       warn: String(row.warn ?? '').trim() || undefined,
@@ -107,6 +109,7 @@ for (const file of rawFiles) {
     }
     // 合并重复词
     if (entry.meaning.length > prev.meaning.length) prev.meaning = entry.meaning
+    if (!prev.answer && entry.answer) prev.answer = entry.answer
     if (!prev.usage && entry.usage) prev.usage = entry.usage
     if (!prev.example && entry.example) prev.example = entry.example
     if (!prev.warn && entry.warn) prev.warn = entry.warn
@@ -137,6 +140,7 @@ lines.push('export default [')
 for (const entry of kept.sort((a, b) => String(a.when ?? '').localeCompare(String(b.when ?? '')))) {
   const options = {}
   if (entry.aliases.length) options.aliases = entry.aliases
+  if (entry.answer) options.answer = entry.answer
   if (entry.usage) options.usage = entry.usage
   if (entry.example) options.example = entry.example
   if (entry.warn) options.warn = entry.warn
