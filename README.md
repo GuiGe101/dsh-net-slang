@@ -1,7 +1,7 @@
 # dsh-net-slang
 
 [![npm](https://img.shields.io/npm/v/dsh-net-slang)](https://www.npmjs.com/package/dsh-net-slang)
-[![downloads](https://img.shields.io/npm/dw/dsh-net-slang)](https://www.npmjs.com/package/dsh-net-slang)
+[![词库](https://img.shields.io/badge/词库-1625条-blueviolet)](https://github.com/GuiGe101/dsh-net-slang)
 [![license](https://img.shields.io/npm/l/dsh-net-slang)](LICENSE)
 [![stars](https://img.shields.io/github/stars/GuiGe101/dsh-net-slang)](https://github.com/GuiGe101/dsh-net-slang/stargazers)
 
