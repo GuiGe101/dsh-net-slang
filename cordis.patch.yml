@@ -1,4 +1,4 @@
-﻿# 网络用语 bundle 的 patch：插入一条 Host 插件行。
+# 网络用语 bundle 的 patch：插入一条 Host 插件行。
 # 需要改行为时，直接改下面 config 里的字段（用户层的 patch 会在升级后保留）。
 - insert:
     - id: net-slang
