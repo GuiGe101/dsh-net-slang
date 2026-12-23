@@ -20,6 +20,9 @@
     "LICENSE",
     "source/"
   ],
+  "scripts": {
+    "test": "node test/dictionary.test.mjs"
+  },
   "engines": {
     "dsh": "^0.3.0-rc.1"
   },
