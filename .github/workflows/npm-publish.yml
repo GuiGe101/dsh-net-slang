@@ -1,12 +1,17 @@
 name: Node.js Package
 
 # 建 Release 时跑测试并发布到 npm。
-# 手动触发（workflow_dispatch）用于补发或重试，此时跳过 tag 校验。
+# 手动触发（workflow_dispatch）默认只跑测试，勾上 publish 才发布，用来补发或重试。
 
 on:
   release:
     types: [created]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 手动触发时是否发布到 npm（默认只跑测试）
+        type: boolean
+        default: false
 
 jobs:
   test:
@@ -22,6 +27,7 @@ jobs:
 
   publish:
     needs: test
+    if: github.event_name == 'release' || inputs.publish == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +47,19 @@ jobs:
             exit 1
           fi
       - run: npm ci
-      - run: npm publish
+      - name: 检查 npm 上是否已有该版本
+        id: check
+        run: |
+          PKG="$(node -p "require('./package.json').version")"
+          if npm view "dsh-net-slang@$PKG" version >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "npm 上已有 $PKG，跳过发布"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "npm 上还没有 $PKG，照常发布"
+          fi
+      - name: 发布到 npm
+        if: steps.check.outputs.exists == 'false'
+        run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.npm_token }}
