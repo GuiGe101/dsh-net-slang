@@ -1,6 +1,6 @@
 {
   "name": "dsh-net-slang",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "DeepSeek Harness 插件：让 agent 听懂中文互联网的梗、缩写、谐音与职场黑话。内置 1689 条词库，覆盖 2019-2026，每条带出处。",
   "type": "module",
   "main": "./index.mjs",
